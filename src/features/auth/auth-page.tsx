@@ -82,7 +82,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   return (
     <div className="wrap grid min-h-[calc(100dvh-180px)] max-w-5xl items-center gap-10 py-10 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="hidden rounded-[22px] bg-espresso p-8 text-bg lg:block">
+      <div className="hidden bg-espresso p-8 text-bg lg:block">
         <Logo light />
         <h2 className="mt-8 font-display text-4xl font-bold leading-tight">توقيعك العطري محفوظ معاك في كل مكان.</h2>
         <p className="mt-4 text-sm leading-8 text-bg/65">سجّل دخولك عشان تتابع طلباتك، تحفظ عناوينك، وتضيف العطور لمفضلتك على أي جهاز.</p>
@@ -95,9 +95,9 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
       <div className="mx-auto w-full max-w-md">
         <Link to="/" className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-muted hover:text-ink"><ArrowLeft size={15} /> الرئيسية</Link>
-        <div className="mt-3 rounded-[20px] border border-line bg-surface p-6 shadow-card md:p-8">
+        <div className="mt-3 border border-line bg-surface p-6 shadow-card md:p-8">
           <p className="eyebrow mb-2">{forgot ? 'استعادة الحساب' : mode === 'login' ? 'أهلًا بيك' : 'انضم لنَفَس'}</p>
-          <h1 className="m-0 font-display text-[32px] font-bold leading-tight">{forgot ? 'نسيت كلمة المرور؟' : mode === 'login' ? 'سجّل دخولك' : 'اعمل حساب جديد'}</h1>
+          <h1 className="m-0 font-display text-[32px] font-normal leading-[1.35]">{forgot ? 'نسيت كلمة المرور؟' : mode === 'login' ? 'سجّل دخولك' : 'اعمل حساب جديد'}</h1>
           <p className="mt-2 text-xs leading-7 text-muted">{forgot ? 'اكتب بريدك وهنبعتلك رابط لإعادة التعيين.' : mode === 'login' ? 'كمل من حيث ما وقفت.' : 'خطوة واحدة وتفضل عطورك معاك على كل أجهزتك.'}</p>
 
           {forgot ? (
@@ -194,7 +194,7 @@ export function ResetPasswordPage() {
     <div className="wrap max-w-md py-14">
       <div className="rounded-[20px] border border-line bg-surface p-7">
         <p className="eyebrow mb-2">إعادة تعيين كلمة المرور</p>
-        <h1 className="m-0 font-display text-3xl font-bold">اختر كلمة مرور جديدة</h1>
+        <h1 className="m-0 font-display text-[32px] font-normal">اختر كلمة مرور جديدة</h1>
         {!session ? (
           <p className="mt-3 text-sm leading-8 text-muted">افتح رابط الاستعادة اللي بعتناه على بريدك عشان تكمل.</p>
         ) : done ? (

@@ -42,29 +42,29 @@ export function AdminDashboard() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><p className="eyebrow mb-1">نظرة عامة</p><h2 className="m-0 font-display text-3xl font-bold">أهلًا بيك في الإدارة</h2></div>
+        <div><p className="eyebrow mb-2">نظرة عامة</p><h2 className="m-0 font-display text-[34px] font-normal leading-tight">ملخص المتجر</h2></div>
         <Link to="/admin/products/new" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-5 text-xs font-semibold text-bg hover:bg-espresso"><Package size={15} /> إضافة منتج</Link>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="rounded-[16px] border border-line bg-surface p-5">
-            <div className="flex items-center justify-between"><span className="text-xs text-muted">{s.label}</span><span className="grid size-9 place-items-center rounded-full bg-surface-2 text-gold-deep"><s.icon size={16} /></span></div>
-            <p className="m-0 mt-3 font-latin text-[28px] font-semibold leading-none" dir="auto">{s.value}</p>
+            <p className="m-0 text-[13px] text-muted">{s.label}</p>
+            <p className="m-0 mt-3 text-[28px] font-medium tabular-nums leading-none" dir="auto">{s.value}</p>
             <p className="m-0 mt-2 text-[11px] text-muted">{s.to ? <Link to={s.to} className="hover:text-gold-deep">{s.note}</Link> : s.note}</p>
           </div>
         ))}
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
-        <section className="rounded-[16px] border border-line bg-surface p-5">
-          <div className="mb-5 flex items-center justify-between"><h3 className="m-0 font-display text-xl font-bold">مبيعات آخر ٧ أيام</h3><span className="text-[11px] text-muted">إجمالي {EGP(days.reduce((s, d) => s + d.total, 0))}</span></div>
+        <section className="rounded-[12px] border border-line bg-surface p-5">
+          <div className="mb-5 flex items-center justify-between"><h3 className="m-0 font-display text-[22px] font-normal">مبيعات آخر ٧ أيام</h3><span className="text-[11px] text-muted">إجمالي {EGP(days.reduce((s, d) => s + d.total, 0))}</span></div>
           <div className="flex h-44 items-end gap-2 sm:gap-4" role="img" aria-label="مخطط مبيعات آخر سبعة أيام">
             {days.map((d) => (
               <div key={d.label} className="flex flex-1 flex-col items-center gap-2">
                 <span className="text-[10px] text-muted tabular-nums">{d.total ? Math.round(d.total) : ''}</span>
                 <div className="flex h-28 w-full items-end rounded-t-md bg-surface-2/60">
-                  <div className="w-full rounded-t-md bg-gradient-to-t from-gold-deep to-[#c9a77b]" style={{ height: `${Math.max(4, (d.total / maxDay) * 100)}%` }} title={EGP(d.total)} />
+                  <div className="w-full rounded-t-[3px] bg-gold-deep" style={{ height: `${Math.max(4, (d.total / maxDay) * 100)}%` }} title={EGP(d.total)} />
                 </div>
                 <span className="text-[10px] text-muted">{d.label}</span>
               </div>
@@ -72,8 +72,8 @@ export function AdminDashboard() {
           </div>
         </section>
 
-        <section className="rounded-[16px] border border-line bg-surface p-5">
-          <div className="mb-4 flex items-center gap-2"><AlertTriangle size={16} className="text-danger" /><h3 className="m-0 font-display text-xl font-bold">مخزون منخفض</h3></div>
+        <section className="rounded-[12px] border border-line bg-surface p-5">
+          <div className="mb-4 flex items-center gap-2"><AlertTriangle size={16} className="text-danger" /><h3 className="m-0 font-display text-[22px] font-normal">مخزون منخفض</h3></div>
           {lowStock.length === 0 ? <p className="m-0 text-xs text-muted">كل الأحجام متوفرة بكميات كافية.</p> : (
             <ul className="m-0 list-none divide-y divide-line p-0">
               {lowStock.map((x) => (
@@ -87,8 +87,8 @@ export function AdminDashboard() {
         </section>
       </div>
 
-      <section className="rounded-[16px] border border-line bg-surface p-5">
-        <div className="mb-4 flex items-center justify-between"><h3 className="m-0 font-display text-xl font-bold">أحدث الطلبات</h3><Link to="/admin/orders" className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-gold-deep">كل الطلبات <ArrowLeft size={14} /></Link></div>
+      <section className="rounded-[12px] border border-line bg-surface p-5">
+        <div className="mb-4 flex items-center justify-between"><h3 className="m-0 font-display text-[22px] font-normal">أحدث الطلبات</h3><Link to="/admin/orders" className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-gold-deep">كل الطلبات <ArrowLeft size={14} /></Link></div>
         {ordersQuery.isLoading ? <div className="h-40 animate-pulse rounded-[12px] bg-surface-2" /> : orders.length === 0 ? (
           <p className="m-0 py-8 text-center text-sm text-muted">لسه مفيش طلبات. أول طلب هيظهر هنا فورًا.</p>
         ) : (

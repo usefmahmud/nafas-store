@@ -74,8 +74,8 @@ export function OrderConfirmationPage() {
       <div className="rounded-[20px] border border-line bg-surface p-6 text-center md:p-10">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#e4efe6] text-success"><CheckCircle2 size={30} /></span>
         <p className="eyebrow mt-5 justify-center">تم استلام طلبك</p>
-        <h1 className="m-0 mt-2 font-display text-[34px] font-bold leading-tight md:text-[42px]">شكرًا لك، {order.customer_name.split(' ')[0]}!</h1>
-        <p className="mx-auto mt-3 max-w-[46ch] text-sm leading-8 text-muted">هنراجع الطلب ونبدأ تجهيزه. هيوصلك تحديث أول ما يتشحن، وتقدر تتابع حالته في أي وقت.</p>
+        <h1 className="m-0 mt-2 font-display text-[34px] font-normal leading-[1.35] md:text-[42px]">تم استلام طلبك</h1>
+        <p className="mx-auto mt-3 max-w-[46ch] text-[15px] leading-8 text-muted">شكرًا {order.customer_name.split(' ')[0]}، هنراجع الطلب ونبدأ تجهيزه. هيوصلك تحديث أول ما يتشحن، وتقدر تتابع حالته في أي وقت.</p>
         <div className="mx-auto mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-dashed border-gold/60 bg-[#fbf6ee] px-5 py-2.5">
           <span className="text-[11px] text-muted">رقم الطلب</span>
           <b className="font-latin text-base tracking-wider text-ink" dir="ltr">{order.order_number}</b>
@@ -95,8 +95,8 @@ export function OrderConfirmationPage() {
         )}
       </div>
 
-      <div className="mt-6 rounded-[18px] border border-line bg-surface p-5 md:p-6">
-        <h2 className="m-0 mb-4 font-display text-2xl font-bold">تفاصيل الطلب</h2>
+      <div className="mt-6 rounded-[12px] border border-line bg-surface p-5 md:p-6">
+        <h2 className="m-0 mb-4 font-display text-[26px] font-normal">تفاصيل الطلب</h2>
         <ul className="m-0 list-none space-y-3 border-b border-line pb-4 p-0">
           {order.items.map((item, idx) => (
             <li key={idx} className="flex items-center gap-3">

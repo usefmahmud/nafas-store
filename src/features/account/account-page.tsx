@@ -99,13 +99,13 @@ export function AccountPage() {
 
   return (
     <div className="wrap py-8 md:py-12">
-      <div className="rounded-[18px] border border-line bg-surface p-5 md:p-7">
+      <div className="rounded-[12px] border border-line bg-surface p-5 md:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <span className="grid size-14 place-items-center rounded-full bg-espresso font-display text-2xl font-bold text-gold">{(profile?.full_name || user.email || 'ن').charAt(0)}</span>
+            <span className="grid size-14 place-items-center rounded-full bg-espresso font-display text-[26px] font-normal text-gold">{(profile?.full_name || user.email || 'ن').charAt(0)}</span>
             <div className="min-w-0">
-              <p className="eyebrow mb-1">حسابي</p>
-              <h1 className="m-0 truncate font-display text-[28px] font-bold leading-tight md:text-[34px]">أهلًا، {profile?.full_name || user.email?.split('@')[0]}</h1>
+              <p className="eyebrow mb-2">حسابي</p>
+              <h1 className="m-0 truncate font-display text-[30px] font-normal leading-tight md:text-[36px]">{profile?.full_name || user.email?.split('@')[0]}</h1>
               <p className="m-0 mt-1 truncate text-xs text-muted" dir="ltr">{user.email}</p>
             </div>
           </div>
@@ -128,8 +128,8 @@ export function AccountPage() {
 
         <div className="min-w-0">
           {tab === 'orders' && (
-            <section className="rounded-[16px] border border-line bg-surface p-5">
-              <h2 className="m-0 mb-4 font-display text-2xl font-bold">طلباتي</h2>
+            <section className="rounded-[12px] border border-line bg-surface p-5">
+              <h2 className="m-0 mb-4 font-display text-[26px] font-normal">طلباتي</h2>
               {ordersQuery.isLoading ? (
                 <div className="space-y-3">{[1, 2].map((i) => <div key={i} className="h-24 animate-pulse rounded-[12px] bg-surface-2" />)}</div>
               ) : orders.length === 0 ? (
@@ -142,7 +142,7 @@ export function AccountPage() {
               ) : (
                 <ul className="m-0 flex list-none flex-col gap-3 p-0">
                   {orders.map((order: Order) => (
-                    <li key={order.id} className="rounded-[12px] border border-line p-4">
+                    <li key={order.id} className="border border-line p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <p className="m-0 font-latin text-sm font-semibold tracking-wider" dir="ltr">{order.order_number}</p>
@@ -167,9 +167,9 @@ export function AccountPage() {
           )}
 
           {tab === 'addresses' && (
-            <section className="rounded-[16px] border border-line bg-surface p-5">
+            <section className="rounded-[12px] border border-line bg-surface p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="m-0 font-display text-2xl font-bold">عناوين الشحن</h2>
+                <h2 className="m-0 font-display text-[26px] font-normal">عناوين الشحن</h2>
                 <Button type="button" size="sm" onClick={() => setEditing({ ...emptyAddress, full_name: profile?.full_name ?? '', phone: profile?.phone ?? '' })}><Plus size={15} /> عنوان جديد</Button>
               </div>
               {addressesQuery.isLoading ? <div className="h-28 animate-pulse rounded-[12px] bg-surface-2" /> : addresses.length === 0 ? (
@@ -177,7 +177,7 @@ export function AccountPage() {
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {addresses.map((a: Address) => (
-                    <article key={a.id} className="flex flex-col rounded-[12px] border border-line p-4">
+                    <article key={a.id} className="flex flex-col border border-line p-4">
                       <div className="flex items-center justify-between gap-2">
                         <strong className="flex items-center gap-2 text-sm">{a.label || 'المنزل'} {a.is_default && <Badge tone="gold">افتراضي</Badge>}</strong>
                         <div className="flex gap-1">
@@ -195,8 +195,8 @@ export function AccountPage() {
           )}
 
           {tab === 'profile' && (
-            <section className="rounded-[16px] border border-line bg-surface p-5">
-              <h2 className="m-0 mb-4 font-display text-2xl font-bold">بياناتي</h2>
+            <section className="rounded-[12px] border border-line bg-surface p-5">
+              <h2 className="m-0 mb-4 font-display text-[26px] font-normal">بياناتي</h2>
               <form onSubmit={onSaveProfile} className="grid max-w-md gap-4">
                 <div><label htmlFor="acc-name" className="field-label">الاسم الكامل</label><input id="acc-name" value={name} onChange={(e) => setName(e.target.value)} className="field" autoComplete="name" /></div>
                 <div><label htmlFor="acc-phone" className="field-label">رقم الموبايل</label><input id="acc-phone" value={phone} onChange={(e) => setPhone(e.target.value)} className="field" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="01xxxxxxxxx" /></div>

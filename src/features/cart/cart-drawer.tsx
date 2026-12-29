@@ -41,10 +41,10 @@ export function CartDrawer() {
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
             <div className="flex items-center gap-2">
               <ShoppingBag size={19} className="text-gold-deep" />
-              <h2 className="m-0 font-display text-2xl font-bold">سلة التسوق</h2>
-              <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-muted">{count}</span>
+              <h2 className="m-0 font-display text-[26px] font-normal">سلة التسوق</h2>
+              <span className="rounded-[4px] border border-line px-2 py-0.5 text-[12px] font-medium tabular-nums text-muted">{count}</span>
             </div>
-            <button type="button" onClick={() => setDrawerOpen(false)} aria-label="إغلاق السلة" className="grid size-11 place-items-center rounded-full border border-line text-ink hover:bg-surface">
+            <button type="button" onClick={() => setDrawerOpen(false)} aria-label="إغلاق السلة" className="grid size-11 place-items-center rounded-[8px] border border-line text-ink hover:bg-surface">
               <X size={18} />
             </button>
           </div>
@@ -52,7 +52,7 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
               <span className="grid size-16 place-items-center rounded-full bg-surface-2 text-gold-deep"><ShoppingBag size={26} /></span>
-              <h3 className="m-0 font-display text-2xl">سلتك فاضية</h3>
+              <h3 className="m-0 font-display text-[26px] font-normal">سلتك فاضية</h3>
               <p className="m-0 text-sm leading-relaxed text-muted">ابدأ رحلتك العطرية واختار العطر اللي يشبهك.</p>
               <Button asChild className="mt-2"><Link to="/shop" onClick={() => setDrawerOpen(false)}>اكتشف المجموعة</Link></Button>
             </div>
@@ -62,7 +62,7 @@ export function CartDrawer() {
                 {freeShippingRemaining > 0 ? (
                   <p className="m-0 mb-2 text-[11px] text-muted">أضف <b className="text-ink">{EGP(freeShippingRemaining)}</b> للحصول على شحن مجاني</p>
                 ) : (
-                  <p className="m-0 mb-2 text-[11px] font-semibold text-success">شحنك مجاني ✦</p>
+                  <p className="m-0 mb-2 text-[12px] font-medium text-success">شحنك مجاني</p>
                 )}
                 <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
                   <span className="block h-full rounded-full bg-gold transition-[width] duration-500" style={{ width: `${progress}%` }} />
@@ -79,13 +79,13 @@ export function CartDrawer() {
                         <Link to={`/product/${item.productSlug}`} onClick={() => setDrawerOpen(false)} className="min-w-0 truncate font-display text-base font-bold leading-snug">
                           {item.productName}
                         </Link>
-                        <button type="button" onClick={() => removeItem(item.variantId)} aria-label={`حذف ${item.productName} من السلة`} className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-danger">
+                        <button type="button" onClick={() => removeItem(item.variantId)} aria-label={`حذف ${item.productName} من السلة`} className="grid size-8 shrink-0 place-items-center rounded-[6px] text-muted hover:bg-surface-2 hover:text-danger">
                           <Trash2 size={15} />
                         </button>
                       </div>
                       <p className="m-0 mt-0.5 text-[11px] text-muted">{item.sizeLabel}</p>
                       <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-                        <div className="flex h-11 items-center rounded-full border border-line bg-bg">
+                        <div className="flex h-11 items-center rounded-[8px] border border-line bg-bg">
                           <button type="button" onClick={() => updateQuantity(item.variantId, item.quantity - 1)} disabled={item.quantity <= 1} aria-label="تقليل الكمية" className="grid size-11 place-items-center text-ink disabled:opacity-30">
                             <Minus size={14} />
                           </button>

@@ -120,10 +120,10 @@ export function CheckoutPage() {
         <div className="space-y-6">
           {error && <p role="alert" className="m-0 rounded-[10px] border border-danger/20 bg-[#f6e3e0] px-4 py-3 text-xs leading-6 text-danger">{error}</p>}
 
-          <section className="rounded-[18px] border border-line bg-surface p-5 md:p-6">
+          <section className="rounded-[12px] border border-line bg-surface p-5 md:p-6">
             <div className="mb-5 flex items-center gap-2.5">
               <span className="grid size-7 place-items-center rounded-full bg-ink text-[11px] font-bold text-bg">١</span>
-              <h2 className="m-0 font-display text-2xl font-bold">بيانات التواصل</h2>
+              <h2 className="m-0 font-display text-[26px] font-normal">بيانات التواصل</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -142,10 +142,10 @@ export function CheckoutPage() {
             </div>
           </section>
 
-          <section className="rounded-[18px] border border-line bg-surface p-5 md:p-6">
+          <section className="rounded-[12px] border border-line bg-surface p-5 md:p-6">
             <div className="mb-5 flex items-center gap-2.5">
               <span className="grid size-7 place-items-center rounded-full bg-ink text-[11px] font-bold text-bg">٢</span>
-              <h2 className="m-0 font-display text-2xl font-bold">عنوان الشحن</h2>
+              <h2 className="m-0 font-display text-[26px] font-normal">عنوان الشحن</h2>
               <MapPin size={17} className="ms-auto text-gold-deep" />
             </div>
             {addressesQuery.data && addressesQuery.data.length > 0 && (
@@ -191,7 +191,7 @@ export function CheckoutPage() {
                 { id: 'standard' as ShippingMethod, title: 'شحن قياسي', eta: '٢–٤ أيام عمل', price: subtotal - discount >= FREE_SHIPPING_THRESHOLD ? 'مجاني' : EGP(STANDARD_SHIPPING) },
                 { id: 'express' as ShippingMethod, title: 'شحن سريع', eta: 'خلال يوم عمل', price: EGP(EXPRESS_SHIPPING) },
               ].map((opt) => (
-                <label key={opt.id} className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-[12px] border p-4 transition-colors ${method === opt.id ? 'border-gold-deep bg-[#fbf6ee]' : 'border-line hover:border-gold/50'}`}>
+                <label key={opt.id} className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-[8px] border p-4 transition-colors ${method === opt.id ? 'border-ink bg-surface' : 'border-line hover:border-ink/40'}`}>
                   <input type="radio" name="shipping-method" checked={method === opt.id} onChange={() => setMethod(opt.id)} className="size-4 accent-[#8f6a3d]" />
                   <span className="flex-1">
                     <span className="block text-sm font-semibold">{opt.title}</span>
@@ -203,18 +203,18 @@ export function CheckoutPage() {
             </div>
           </section>
 
-          <section className="rounded-[18px] border border-line bg-surface p-5 md:p-6">
+          <section className="rounded-[12px] border border-line bg-surface p-5 md:p-6">
             <div className="mb-5 flex items-center gap-2.5">
               <span className="grid size-7 place-items-center rounded-full bg-ink text-[11px] font-bold text-bg">٣</span>
-              <h2 className="m-0 font-display text-2xl font-bold">طريقة الدفع</h2>
+              <h2 className="m-0 font-display text-[26px] font-normal">طريقة الدفع</h2>
               <LockKeyhole size={16} className="ms-auto text-gold-deep" />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className={`flex min-h-16 cursor-pointer items-start gap-3 rounded-[12px] border p-4 transition-colors ${payment === 'cod' ? 'border-gold-deep bg-[#fbf6ee]' : 'border-line hover:border-gold/50'}`}>
+              <label className={`flex min-h-16 cursor-pointer items-start gap-3 rounded-[8px] border p-4 transition-colors ${payment === 'cod' ? 'border-ink bg-surface' : 'border-line hover:border-ink/40'}`}>
                 <input type="radio" name="payment" checked={payment === 'cod'} onChange={() => setPayment('cod')} className="mt-1 size-4 accent-[#8f6a3d]" />
                 <span><span className="flex items-center gap-1.5 text-sm font-semibold"><Wallet size={16} /> الدفع عند الاستلام</span><span className="mt-1 block text-[11px] leading-6 text-muted">ادفع كاش للمندوب عند وصول الطلب.</span></span>
               </label>
-              <label className={`flex min-h-16 cursor-pointer items-start gap-3 rounded-[12px] border p-4 transition-colors ${payment === 'instapay' ? 'border-gold-deep bg-[#fbf6ee]' : 'border-line hover:border-gold/50'}`}>
+              <label className={`flex min-h-16 cursor-pointer items-start gap-3 rounded-[8px] border p-4 transition-colors ${payment === 'instapay' ? 'border-ink bg-surface' : 'border-line hover:border-ink/40'}`}>
                 <input type="radio" name="payment" checked={payment === 'instapay'} onChange={() => setPayment('instapay')} className="mt-1 size-4 accent-[#8f6a3d]" />
                 <span><span className="flex items-center gap-1.5 text-sm font-semibold"><CreditCard size={16} /> إنستاباي / تحويل بنكي</span><span className="mt-1 block text-[11px] leading-6 text-muted">هنبعتلك بيانات التحويل، الطلب يتأكد بعد وصول المبلغ.</span></span>
               </label>
@@ -227,7 +227,7 @@ export function CheckoutPage() {
 
         {/* Summary */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[18px] border border-line bg-surface p-5 md:p-6">
+          <div className="rounded-[12px] border border-line bg-surface p-5 md:p-6">
             <h2 className="m-0 mb-5 font-display text-2xl font-bold">ملخص الطلب <span className="font-sans text-xs font-normal text-muted">({pluralize(count, { one: 'قطعة واحدة', two: 'قطعتان', few: '{n} قطع', many: '{n} قطعة' })})</span></h2>
             <ul className="m-0 list-none space-y-3.5 p-0">
               {items.map((item) => (
