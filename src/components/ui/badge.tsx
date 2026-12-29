@@ -11,7 +11,7 @@ export function Badge({ children, tone = 'neutral', className }: { children: Rea
     outline: 'border border-line text-muted',
   }
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none', tones[tone], className)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-[4px] px-2 py-1 text-[12px] font-medium leading-none', tones[tone], className)}>
       {children}
     </span>
   )

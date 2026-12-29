@@ -8,6 +8,7 @@ import { Logo } from '@/components/brand/logo'
 import { SearchDialog } from '@/features/shell/search-dialog'
 import { MobileMenu } from '@/features/shell/mobile-menu'
 import { cn } from '@/utils/cn'
+import { arNumber } from '@/utils/format'
 
 const navLinks = [
   { to: '/', label: 'الرئيسية', end: true },
@@ -27,11 +28,8 @@ export function Header() {
   return (
     <>
       <div className="bg-espresso text-bg">
-        <div className="wrap flex h-9 items-center justify-center gap-2 text-center text-[11px] font-medium tracking-wide">
-          <span className="hidden sm:inline text-gold">✦</span>
-          <span>شحن مجاني للطلبات فوق ١٥٠٠ ج.م</span>
-          <span className="hidden text-gold sm:inline">·</span>
-          <span className="hidden sm:inline text-bg/75">عيّنة مجانية مع كل طلب</span>
+        <div className="wrap flex h-9 items-center justify-center text-center text-[12px] font-medium">
+          <span>شحن قياسي مجاني للطلبات فوق ١٥٠٠ ج.م</span>
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/88 backdrop-blur-xl">
@@ -46,7 +44,7 @@ export function Header() {
                 to={l.to}
                 end={l.end}
                 className={({ isActive }) =>
-                  cn('relative inline-flex min-h-11 items-center text-[13px] font-medium transition-colors hover:text-gold-deep', isActive && l.to !== '/shop?sort=best' ? 'text-ink after:absolute after:bottom-2 after:left-0 after:right-0 after:h-px after:bg-gold' : 'text-muted')
+                  cn('relative inline-flex min-h-11 items-center text-[14px] font-normal transition-colors hover:text-gold-deep', isActive && l.to !== '/shop?sort=best' ? 'text-ink after:absolute after:bottom-2 after:left-0 after:right-0 after:h-px after:bg-gold-deep' : 'text-muted')
                 }
               >
                 {l.label}
@@ -59,11 +57,11 @@ export function Header() {
             </button>
             <Link to="/wishlist" aria-label={`المفضلة (${ids.length})`} className="relative hidden size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface-2 sm:grid">
               <Heart size={19} />
-              {ids.length > 0 && <span className="absolute end-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-gold-deep text-[9px] font-bold text-white">{ids.length}</span>}
+              {ids.length > 0 && <span className="absolute end-1.5 top-1.5 grid min-w-4 place-items-center rounded-[4px] bg-ink px-1 text-[10px] font-medium leading-4 tabular-nums text-bg">{arNumber(ids.length)}</span>}
             </Link>
             <button type="button" onClick={() => setDrawerOpen(true)} aria-label={`سلة التسوق (${count})`} className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface-2">
               <ShoppingBag size={19} />
-              {count > 0 && <span className="absolute end-1 top-1 grid min-w-4 place-items-center rounded-full bg-gold-deep px-1 text-[9px] font-bold leading-4 text-white">{count}</span>}
+              {count > 0 && <span className="absolute end-1 top-1 grid min-w-4 place-items-center rounded-[4px] bg-ink px-1 text-[10px] font-medium leading-4 tabular-nums text-bg">{arNumber(count)}</span>}
             </button>
             {user ? (
               <Link to="/account" aria-label="حسابي" className="hidden size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface-2 sm:grid">

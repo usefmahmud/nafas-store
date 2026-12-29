@@ -1,3 +1,8 @@
+export const arNumber = (value: number | string, fractionDigits?: number) =>
+  new Intl.NumberFormat('ar-EG', fractionDigits === undefined ? {} : { minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits }).format(Number(value))
+
+export const percentAr = (value: number) => `${arNumber(value)}٪`
+
 export const EGP = (value: number) =>
   `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 }).format(Math.round(value))} ج.م`
 

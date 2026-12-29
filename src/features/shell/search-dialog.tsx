@@ -41,7 +41,7 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </button>
         </form>
         <div className="p-5">
-          <p className="mb-3 text-[11px] font-semibold tracking-[0.16em] text-muted">اقتراحات شائعة</p>
+          <p className="mb-3 text-[13px] font-medium text-muted">اقتراحات شائعة</p>
           <div className="flex flex-wrap gap-2">
             {suggestions.map((s) => (
               <button

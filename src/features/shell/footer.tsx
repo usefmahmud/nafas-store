@@ -6,6 +6,7 @@ import { supabase } from '@/services/supabase'
 import { Logo } from '@/components/brand/logo'
 import { Button } from '@/components/ui/button'
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from '@/utils/constants'
+import { arNumber } from '@/utils/format'
 
 const columns = [
   {
@@ -70,9 +71,9 @@ export function Footer() {
             دار عطور مصرية بتخلط زيوت نادرة بتركيز عالي لتصنع توقيعًا يفضل معاك بعد ما يمشي اللي حواليك.
           </p>
           <div className="mt-5 flex gap-2">
-            <a href="#" aria-label="إنستجرام" className="grid size-11 place-items-center rounded-full border border-bg/15 text-bg/75 hover:border-gold hover:text-gold"><Instagram size={17} /></a>
-            <a href="#" aria-label="فيسبوك" className="grid size-11 place-items-center rounded-full border border-bg/15 text-bg/75 hover:border-gold hover:text-gold"><Facebook size={17} /></a>
-            <a href={`mailto:${SUPPORT_EMAIL}`} aria-label="راسلنا" className="grid size-11 place-items-center rounded-full border border-bg/15 text-bg/75 hover:border-gold hover:text-gold"><Mail size={17} /></a>
+            <a href="#" aria-label="إنستجرام" className="grid size-11 place-items-center rounded-[8px] border border-bg/15 text-bg/75 hover:border-gold hover:text-gold"><Instagram size={17} /></a>
+            <a href="#" aria-label="فيسبوك" className="grid size-11 place-items-center rounded-[8px] border border-bg/15 text-bg/75 hover:border-gold hover:text-gold"><Facebook size={17} /></a>
+            <a href={`mailto:${SUPPORT_EMAIL}`} aria-label="راسلنا" className="grid size-11 place-items-center rounded-[8px] border border-bg/15 text-bg/75 hover:border-gold hover:text-gold"><Mail size={17} /></a>
           </div>
         </div>
         {columns.map((col) => (
@@ -81,7 +82,7 @@ export function Footer() {
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <Link to={l.to} className="inline-flex min-h-10 items-center text-[13px] text-bg/65 transition-colors hover:text-gold">{l.label}</Link>
+                  <Link to={l.to} className="inline-flex min-h-11 items-center text-[13px] text-bg/65 transition-colors hover:text-gold">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -102,7 +103,7 @@ export function Footer() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="بريدك الإلكتروني"
               aria-label="البريد الإلكتروني للاشتراك"
-              className="h-12 min-w-0 flex-1 rounded-sm border border-bg/20 bg-bg/5 px-4 text-sm text-bg placeholder:text-bg/40 focus:border-gold focus:outline-none"
+              className="h-12 min-w-0 flex-1 rounded-[8px] border border-bg/20 bg-bg/5 px-4 text-sm text-bg placeholder:text-bg/40 focus:border-gold focus:outline-none"
             />
             <Button type="submit" variant="gold" size="lg" disabled={busy} className="shrink-0">
               {busy ? 'جارٍ الاشتراك…' : 'اشترك'}
@@ -112,7 +113,7 @@ export function Footer() {
       </div>
       <div className="border-t border-bg/10">
         <div className="wrap flex flex-col gap-3 py-5 text-[11px] text-bg/50 md:flex-row md:items-center md:justify-between">
-          <p className="m-0">© {new Date().getFullYear()} نَفَس NAFAS. جميع الحقوق محفوظة.</p>
+          <p className="m-0">© {arNumber(new Date().getFullYear())} نَفَس NAFAS. جميع الحقوق محفوظة.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="inline-flex items-center gap-1.5"><Phone size={13} /> <span dir="ltr">{SUPPORT_PHONE}</span></span>
             <span className="inline-flex items-center gap-1.5"><MapPin size={13} /> القاهرة، مصر</span>
@@ -124,7 +125,7 @@ export function Footer() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="العودة لأعلى الصفحة"
-        className={`fixed bottom-5 end-5 z-30 grid size-11 place-items-center rounded-full bg-bg text-ink shadow-soft transition-all duration-300 hover:-translate-y-0.5 ${showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
+        className={`fixed bottom-5 end-5 z-30 grid size-11 place-items-center rounded-[8px] bg-bg text-ink shadow-soft transition-[opacity,transform] duration-300 hover:-translate-y-0.5 ${showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
       >
         <ArrowUp size={17} />
       </button>

@@ -20,8 +20,8 @@
   --font-display: 'Amiri', 'IBM Plex Sans Arabic', serif;
   --font-latin: 'Cormorant Garamond', Georgia, serif;
 
-  --shadow-soft: 0 18px 50px -26px rgba(46, 33, 18, 0.32);
-  --shadow-card: 0 10px 30px -20px rgba(46, 33, 18, 0.35);
+  --shadow-soft: 0 20px 48px -32px rgba(28, 22, 16, 0.32);
+  --shadow-card: 0 8px 24px -20px rgba(28, 22, 16, 0.28);
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -57,6 +57,9 @@
   textarea,
   select {
     -webkit-tap-highlight-color: transparent;
+  }
+  svg.lucide {
+    stroke-width: 1.6;
   }
   input,
   textarea,
@@ -98,18 +101,19 @@
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    color: var(--color-gold-deep);
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--color-muted);
   }
   .eyebrow::before {
     content: '';
     width: 1.5rem;
     height: 1px;
-    background: currentColor;
-    opacity: 0.6;
+    background: var(--color-gold-deep);
+    opacity: 0.8;
   }
   .hide-scrollbar {
     scrollbar-width: none;

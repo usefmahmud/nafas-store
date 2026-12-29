@@ -32,7 +32,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
         <DialogTitle className="sr-only">القائمة</DialogTitle>
         <div className="flex h-full flex-col overflow-y-auto p-5">
           <div className="flex items-center justify-between border-b border-line pb-4">
-            <Link to="/" onClick={close} className="inline-flex min-h-11 items-center gap-2 font-display text-2xl font-bold">
+            <Link to="/" onClick={close} className="inline-flex min-h-11 items-center gap-2 font-display text-[26px] font-normal">
               نَفَس <span className="font-latin text-xs tracking-[0.28em] text-gold-deep">NAFAS</span>
             </Link>
             <button type="button" onClick={close} className="grid size-11 place-items-center rounded-full border border-line text-ink" aria-label="إغلاق القائمة">
@@ -48,7 +48,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
             ))}
           </nav>
           <div className="mt-6">
-            <p className="mb-2 text-[11px] font-semibold tracking-[0.18em] text-muted">المجموعات</p>
+            <p className="mb-2 text-[13px] font-medium text-muted">المجموعات</p>
             <div className="grid grid-cols-2 gap-2">
               {cats.map((c) => (
                 <Link key={c.slug} to={`/shop?category=${c.slug}`} onClick={close} className="flex min-h-11 items-center justify-center rounded-full border border-line bg-surface text-xs font-semibold text-ink">
