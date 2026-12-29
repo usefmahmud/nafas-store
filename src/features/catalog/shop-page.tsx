@@ -5,7 +5,7 @@ import { ChevronDown, SlidersHorizontal, X } from 'lucide-react'
 import { fetchCategories, fetchProducts } from '@/services/api'
 import { ProductGrid } from '@/components/catalog/product-card'
 import { Button } from '@/components/ui/button'
-import { EGP, genderLabel, productPriceRange } from '@/utils/format'
+import { EGP, arNumber, genderLabel, productPriceRange } from '@/utils/format'
 import { cn } from '@/utils/cn'
 import type { Product } from '@/types'
 
@@ -97,36 +97,36 @@ export function ShopPage() {
   const filtersBody = (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-3 text-xs font-bold">الفئة</h3>
+        <h3 className="mb-3 text-[13px] font-medium text-ink">الفئة</h3>
         <div className="flex flex-col gap-1">
-          <button type="button" onClick={() => { setCategory(''); updateParams({ category: null }) }} className={cn('flex min-h-11 items-center justify-between rounded-lg px-2.5 text-start text-xs transition-colors', !category ? 'bg-surface-2 font-semibold text-ink' : 'text-muted hover:text-ink')}>
+          <button type="button" onClick={() => { setCategory(''); updateParams({ category: null }) }} className={cn('flex min-h-11 items-center justify-between rounded-[6px] px-2.5 text-start text-[13px] transition-colors', !category ? 'bg-surface-2 font-medium text-ink' : 'text-muted hover:text-ink')}>
             كل العطور <span className="text-[10px] tabular-nums">{products.length}</span>
           </button>
           {categories.map((c) => (
-            <button key={c.id} type="button" onClick={() => { setCategory(c.slug); updateParams({ category: c.slug }) }} className={cn('flex min-h-11 items-center justify-between rounded-lg px-2.5 text-start text-xs transition-colors', category === c.slug ? 'bg-surface-2 font-semibold text-ink' : 'text-muted hover:text-ink')}>
+            <button key={c.id} type="button" onClick={() => { setCategory(c.slug); updateParams({ category: c.slug }) }} className={cn('flex min-h-11 items-center justify-between rounded-[6px] px-2.5 text-start text-[13px] transition-colors', category === c.slug ? 'bg-surface-2 font-medium text-ink' : 'text-muted hover:text-ink')}>
               {c.name} <span className="text-[10px] tabular-nums">{products.filter((p) => p.category_id === c.id).length}</span>
             </button>
           ))}
         </div>
       </div>
       <div className="border-t border-line pt-5">
-        <h3 className="mb-3 text-xs font-bold">لمن؟</h3>
+        <h3 className="mb-3 text-[13px] font-medium text-ink">لمن؟</h3>
         <div className="flex flex-wrap gap-2">
           {[['', 'الكل'], ['women', 'نسائي'], ['men', 'رجالي'], ['unisex', 'للجنسين']].map(([v, l]) => (
-            <button key={v} type="button" onClick={() => setGender(v)} className={cn('min-h-10 rounded-full border px-3.5 text-[11px] font-medium transition-colors', gender === v ? 'border-ink bg-ink text-bg' : 'border-line text-muted hover:border-gold')}>{l}</button>
+            <button key={v} type="button" onClick={() => setGender(v)} className={cn('min-h-11 rounded-[8px] border px-3.5 text-[13px] font-normal transition-colors', gender === v ? 'border-ink bg-ink text-bg' : 'border-line text-muted hover:border-gold')}>{l}</button>
           ))}
         </div>
       </div>
       <div className="border-t border-line pt-5">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="m-0 text-xs font-bold">السعر</h3>
-          <span className="text-[11px] text-muted">حتى {EGP(maxPrice)}</span>
+          <h3 className="m-0 text-[13px] font-medium text-ink">السعر</h3>
+          <span className="text-[13px] tabular-nums text-muted">حتى {EGP(maxPrice)}</span>
         </div>
         <input type="range" min={500} max={3000} step={50} value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="w-full accent-[#8f6a3d]" aria-label="أقصى سعر" />
-        <div className="mt-1 flex justify-between text-[10px] text-muted"><span>{EGP(500)}</span><span>{EGP(3000)}</span></div>
+        <div className="mt-1 flex justify-between text-[12px] tabular-nums text-muted"><span>{EGP(500)}</span><span>{EGP(3000)}</span></div>
       </div>
       <div className="border-t border-line pt-5">
-        <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-xs">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[13px]">
           <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} className="size-4 accent-[#8f6a3d]" />
           المتوفر فقط
         </label>
@@ -142,15 +142,15 @@ export function ShopPage() {
   return (
     <div>
       <section className="border-b border-line bg-surface/50">
-        <div className="wrap py-9 md:py-12">
+        <div className="wrap py-7 md:py-11">
           <nav className="mb-4 flex items-center gap-1.5 text-[11px] text-muted" aria-label="مسار الصفحة">
             <Link to="/" className="hover:text-ink">الرئيسية</Link><span>/</span><span className="text-ink">المتجر</span>
           </nav>
-          <p className="eyebrow mb-2.5">مجموعة نَفَس</p>
-          <h1 className="m-0 font-display text-[36px] font-bold leading-tight md:text-[46px]">
+          <p className="eyebrow mb-3">مجموعة نَفَس</p>
+          <h1 className="m-0 font-display text-[32px] font-normal leading-[1.3] md:text-[48px]">
             {activeCategory ? activeCategory.name : q ? `نتائج البحث عن «${q}»` : 'كل العطور'}
           </h1>
-          <p className="mt-3 max-w-[55ch] text-sm leading-7 text-muted">
+          <p className="mt-2 hidden max-w-[55ch] text-[15px] leading-8 text-muted sm:block">
             {activeCategory?.description || 'عطور شرقية وفرنسية بتركيز عالٍ وزيوت مختارة بعناية. جرّب عيّنة ٢ مل مع أي طلب لتكتشف توقيعك.'}
           </p>
         </div>
@@ -158,10 +158,10 @@ export function ShopPage() {
 
       <div className="wrap grid gap-8 py-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10 lg:py-10">
         <aside className="hidden lg:block">
-          <div className="sticky top-28 rounded-[16px] border border-line bg-surface p-4">
+          <div className="sticky top-28 border border-line bg-surface p-5">
             <div className="mb-5 flex items-center gap-2 border-b border-line pb-4">
               <SlidersHorizontal size={15} className="text-gold-deep" />
-              <h2 className="m-0 font-display text-xl font-bold">تصفية النتائج</h2>
+              <h2 className="m-0 font-display text-[22px] font-normal leading-tight">تصفية النتائج</h2>
             </div>
             {filtersBody}
           </div>
@@ -169,7 +169,7 @@ export function ShopPage() {
 
         <div className="min-w-0">
           <div className="mb-6 flex flex-wrap items-center gap-2">
-            <div className="relative flex min-h-11 w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 sm:w-64">
+            <div className="relative flex min-h-11 w-full items-center gap-2 rounded-[8px] border border-line bg-surface px-3.5 sm:w-64">
               <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-muted" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input
                 type="search"
@@ -179,17 +179,17 @@ export function ShopPage() {
                 aria-label="بحث في المتجر"
                 className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted/65 md:text-sm"
               />
-              {q && <button type="button" onClick={() => { setQ(''); updateParams({ q: null }) }} aria-label="مسح البحث" className="grid size-8 place-items-center text-muted"><X size={14} /></button>}
+              {q && <button type="button" onClick={() => { setQ(''); updateParams({ q: null }) }} aria-label="مسح البحث" className="grid size-8 place-items-center text-muted"><X size={15} /></button>}
             </div>
-            <button type="button" onClick={() => setShowFilters((v) => !v)} className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-xs font-semibold lg:hidden">
-              <SlidersHorizontal size={15} /> الفلاتر {hasFilters && <span className="grid size-4 place-items-center rounded-full bg-gold-deep text-[9px] text-white">!</span>}
+            <button type="button" onClick={() => setShowFilters((v) => !v)} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-line bg-surface px-4 text-[13px] font-medium lg:hidden">
+              <SlidersHorizontal size={15} /> الفلاتر
             </button>
-            <div className="relative ms-auto inline-flex h-11 items-center rounded-full border border-line bg-surface">
+            <div className="relative ms-auto inline-flex h-11 items-center rounded-[8px] border border-line bg-surface">
               <select
                 value={sort}
                 onChange={(e) => { setSort(e.target.value); updateParams({ sort: e.target.value === 'newest' ? null : e.target.value }) }}
                 aria-label="ترتيب النتائج"
-                className="h-11 appearance-none bg-transparent pe-3 ps-4 text-xs font-medium text-ink outline-none"
+                className="h-11 appearance-none bg-transparent pe-3 ps-4 text-[13px] font-normal text-ink outline-none"
               >
                 {sortOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
@@ -198,21 +198,21 @@ export function ShopPage() {
           </div>
 
           {showFilters && (
-            <div className="mb-6 rounded-[16px] border border-line bg-surface p-4 lg:hidden">
+            <div className="mb-6 border border-line bg-surface p-5 lg:hidden">
               {filtersBody}
               <Button type="button" className="mt-4 w-full" onClick={() => setShowFilters(false)}>عرض {filtered.length} منتج</Button>
             </div>
           )}
 
-          <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-muted">
-            <span>عدد النتائج: <b className="text-ink">{filtered.length}</b></span>
+          <div className="mb-6 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+            <span>عدد النتائج: <span className="font-medium tabular-nums text-ink">{arNumber(filtered.length)}</span></span>
             {category && (
-              <button type="button" onClick={() => { setCategory(''); updateParams({ category: null }) }} className="inline-flex h-8 items-center gap-1 rounded-full bg-surface-2 px-3 text-[11px] text-ink">
+              <button type="button" onClick={() => { setCategory(''); updateParams({ category: null }) }} className="inline-flex h-9 items-center gap-1.5 rounded-[6px] border border-line bg-surface px-3 text-[12px] text-ink">
                 {activeCategory?.name ?? category} <X size={12} />
               </button>
             )}
             {gender && (
-              <button type="button" onClick={() => setGender('')} className="inline-flex h-8 items-center gap-1 rounded-full bg-surface-2 px-3 text-[11px] text-ink">
+              <button type="button" onClick={() => setGender('')} className="inline-flex h-9 items-center gap-1.5 rounded-[6px] border border-line bg-surface px-3 text-[12px] text-ink">
                 {genderLabel[gender]} <X size={12} />
               </button>
             )}
@@ -230,15 +230,15 @@ export function ShopPage() {
               ))}
             </div>
           ) : productsQuery.isError ? (
-            <div className="rounded-[16px] border border-line bg-surface p-10 text-center">
+            <div className="border border-line bg-surface p-10 text-center">
               <p className="m-0 text-sm text-muted">تعذر تحميل المنتجات.</p>
               <Button type="button" variant="outline" className="mt-4" onClick={() => void productsQuery.refetch()}>حاول تاني</Button>
             </div>
           ) : filtered.length ? (
             <ProductGrid products={filtered} />
           ) : (
-            <div className="rounded-[16px] border border-dashed border-line bg-surface p-12 text-center">
-              <p className="m-0 font-display text-2xl font-bold">مفيش نتائج مطابقة</p>
+            <div className="border border-dashed border-line bg-surface p-12 text-center">
+              <p className="m-0 font-display text-[28px] font-normal">مفيش نتائج مطابقة</p>
               <p className="mx-auto mt-2 max-w-[36ch] text-sm leading-7 text-muted">جرّب تقلل الفلاتر أو تبحث بكلمة تانية، أو اكتشف كل العطور.</p>
               <Button type="button" variant="outline" className="mt-5" onClick={clearAll}>مسح الفلاتر</Button>
             </div>

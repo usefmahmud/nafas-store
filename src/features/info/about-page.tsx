@@ -25,7 +25,7 @@ export function AboutPage() {
         <div className="wrap grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="eyebrow mb-4">عن الدار</p>
-            <h1 className="m-0 font-display text-[44px] font-bold leading-[1.15] md:text-[58px]">بدأت برشة… وبقت توقيع.</h1>
+            <h1 className="m-0 font-display text-[44px] font-normal leading-[1.3] md:text-[62px]">بدأت برشة… وبقت توقيع.</h1>
             <p className="mt-5 max-w-[50ch] text-sm leading-9 text-muted md:text-[15px]">
               نَفَس دار عطور مصرية اتأسست في القاهرة القديمة سنة ٢٠١٨، من طاولة خلط صغيرة وشغف بالروائح اللي ليها حكاية. قررنا نعمل عطور بتركيز عالي وجودة زيوت حقيقية، من غير سعر مبالغ فيه ولا تغليف يخفي الحقيقة.
             </p>
@@ -35,12 +35,8 @@ export function AboutPage() {
             <Button asChild size="lg" className="mt-7"><Link to="/shop">اكتشف المجموعة <ArrowLeft size={16} /></Link></Button>
           </div>
           <div className="relative">
-            <div className="aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[20px] border border-line bg-sand">
+            <div className="aspect-[4/5] overflow-hidden border border-line bg-sand">
               <ProductImage src="https://euiwelwayhyxbbvvozzl.supabase.co/storage/v1/object/public/product-images/editorial/nafas-signature.jpg" alt="زجاجة عطر من نَفَس" priority />
-            </div>
-            <div className="absolute bottom-5 start-5 rounded-[14px] border border-line bg-bg/95 px-5 py-3 shadow-card">
-              <p className="m-0 font-latin text-[10px] font-semibold tracking-[0.24em] text-gold-deep">EST. 2018</p>
-              <p className="m-0 mt-1 font-display text-xl font-bold">القاهرة، مصر</p>
             </div>
           </div>
         </div>
@@ -49,13 +45,13 @@ export function AboutPage() {
       <section className="wrap py-16">
         <div className="mb-8 max-w-[48ch]">
           <p className="eyebrow mb-2.5">كيف نعمل</p>
-          <h2 className="m-0 font-display text-[34px] font-bold leading-tight md:text-[42px]">التفاصيل الصغيرة هي الفرق</h2>
+          <h2 className="m-0 font-display text-[34px] font-normal leading-[1.35] md:text-[44px]">التفاصيل الصغيرة هي الفرق</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
-            <article key={v.title} className="rounded-[16px] border border-line bg-surface p-5">
+            <article key={v.title} className="border border-line bg-surface p-5">
               <span className="grid size-11 place-items-center rounded-full border border-gold/30 text-gold-deep"><v.icon size={19} /></span>
-              <h3 className="m-0 mt-4 font-display text-xl font-bold">{v.title}</h3>
+              <h3 className="m-0 mt-4 font-display text-[22px] font-normal">{v.title}</h3>
               <p className="m-0 mt-2 text-xs leading-7 text-muted">{v.text}</p>
             </article>
           ))}
@@ -66,7 +62,7 @@ export function AboutPage() {
         <div className="wrap grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
             <p className="eyebrow mb-3 !text-gold">وعد نَفَس</p>
-            <h2 className="m-0 font-display text-[34px] font-bold leading-tight md:text-[42px]">رحتنا معاك مش بتخلص باستلام الطلب.</h2>
+            <h2 className="m-0 font-display text-[34px] font-normal leading-[1.35] md:text-[44px]">رحتنا معاك مش بتخلص باستلام الطلب.</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {[
@@ -88,11 +84,11 @@ export function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <p className="eyebrow mb-2.5">خدمة العملاء</p>
-            <h2 className="m-0 font-display text-[34px] font-bold leading-tight md:text-[42px]">الشحن والاستبدال والأسئلة الشائعة</h2>
+            <h2 className="m-0 font-display text-[34px] font-normal leading-[1.35] md:text-[44px]">الشحن والاستبدال والأسئلة الشائعة</h2>
             <p className="mt-3 max-w-[38ch] text-sm leading-8 text-muted">لو عندك سؤال مش موجود هنا، فريق نَفَس بيرد عليك خلال ٢٤ ساعة من {SUPPORT_EMAIL} أو من صفحة التواصل.</p>
             <Link to="/contact" className="link-underline mt-4 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-gold-deep">تواصل معنا <ArrowLeft size={14} /></Link>
           </div>
-          <div className="rounded-[18px] border border-line bg-surface p-2 md:p-4">
+          <div className="border border-line bg-surface p-2 md:p-4">
             {faqShipping.map((f) => (
               <details key={f.q} className="group border-b border-line last:border-b-0">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-3 py-4 text-sm font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
@@ -104,7 +100,7 @@ export function AboutPage() {
             ))}
           </div>
         </div>
-        <div className="mt-12 flex flex-wrap items-center gap-3 rounded-[16px] border border-line bg-surface p-5">
+        <div className="mt-12 flex flex-wrap items-center gap-3 border border-line bg-surface p-5">
           <PackageCheck size={22} className="text-gold-deep" />
           <p className="m-0 flex-1 min-w-[220px] text-xs leading-7 text-muted">كل الطلبات بتتغلف في علبة هدايا أنيقة، وتقدر تضيف كارت إهداء مجاني مع أي طلب من صفحة إتمام الشراء في خانة الملاحظات.</p>
         </div>

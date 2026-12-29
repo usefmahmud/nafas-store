@@ -39,7 +39,7 @@ export function ContactPage() {
       <section className="border-b border-line bg-surface/50">
         <div className="wrap py-10 text-center md:py-14">
           <p className="eyebrow justify-center">نحن هنا من أجلك</p>
-          <h1 className="m-0 mt-3 font-display text-[40px] font-bold leading-tight md:text-[50px]">تواصل معنا</h1>
+          <h1 className="m-0 mt-3 font-display text-[40px] font-normal leading-[1.3] md:text-[52px]">تواصل معنا</h1>
           <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-8 text-muted">سؤال عن عطر، طلب، أو تعاون؟ ابعتلنا وهنرد عليك خلال ٢٤ ساعة من أيام العمل.</p>
         </div>
       </section>
@@ -52,7 +52,7 @@ export function ContactPage() {
             { icon: Phone, title: 'خدمة العملاء', value: SUPPORT_PHONE, note: 'للاستفسار عن الطلبات والشحن', href: `tel:${SUPPORT_PHONE.replace(/\s/g, '')}` },
             { icon: MapPin, title: 'استوديو نَفَس', value: 'القاهرة القديمة، مصر', note: 'الزيارة بموعد مسبق فقط', href: '#' },
           ].map((c) => (
-            <a key={c.title} href={c.href} className="flex items-start gap-4 rounded-[16px] border border-line bg-surface p-4 transition-colors hover:border-gold/50">
+            <a key={c.title} href={c.href} className="flex items-start gap-4 border border-line bg-surface p-4 transition-colors hover:border-gold/50">
               <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/30 text-gold-deep"><c.icon size={18} /></span>
               <span className="min-w-0">
                 <span className="block text-[11px] text-muted">{c.title}</span>
@@ -63,8 +63,8 @@ export function ContactPage() {
           ))}
         </div>
 
-        <form onSubmit={onSubmit} className="rounded-[18px] border border-line bg-surface p-5 md:p-7">
-          <h2 className="m-0 font-display text-2xl font-bold">ابعتلنا رسالة</h2>
+        <form onSubmit={onSubmit} className="border border-line bg-surface p-5 md:p-7">
+          <h2 className="m-0 font-display text-[26px] font-normal">ابعتلنا رسالة</h2>
           <p className="mt-1 text-xs leading-6 text-muted">املأ البيانات وهنرجعلك في أقرب وقت.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div><label htmlFor="ct-name" className="field-label">الاسم *</label><input id="ct-name" required value={name} onChange={(e) => setName(e.target.value)} className="field" autoComplete="name" /></div>
@@ -79,8 +79,8 @@ export function ContactPage() {
       <section id="faq" className="wrap pb-16 md:pb-20">
         <div className="max-w-3xl">
           <p className="eyebrow mb-2.5">الأسئلة الشائعة</p>
-          <h2 className="m-0 mb-5 font-display text-[32px] font-bold md:text-[40px]">عندك سؤال؟ يمكن يكون موجود هنا</h2>
-          <div className="rounded-[18px] border border-line bg-surface p-2 md:p-4">
+          <h2 className="m-0 mb-5 font-display text-[32px] font-normal md:text-[42px]">عندك سؤال؟ يمكن يكون موجود هنا</h2>
+          <div className="border border-line bg-surface p-2 md:p-4">
             {faqs.map((f) => (
               <details key={f.q} className="group border-b border-line last:border-b-0">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-3 py-4 text-sm font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
